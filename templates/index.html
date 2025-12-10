@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-aurora">
+    <div class="theme-selector">
+        <select id="themeToggle" onchange="changeTheme()">
+            <option value="theme-aurora">🌌 Aurora</option>
+            <option value="theme-fire">🔥 Cosmic Fire</option>
+            <option value="theme-ocean">🌊 Ocean Wave</option>
+            <option value="theme-forest">🍃 Forest Mist</option>
+            <option value="theme-ice">❄️ Ice Crystal</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <h1 class="title">✨ Explore Weather✨</h1>
+
+        <input type="text" id="cityInput" placeholder="Enter a magical city">
+        <button onclick="searchWeather()">🔮 Reveal Weather</button>
+
+        <div id="weatherCard" class="weather-card" style="display: none;">
+            <h2 id="location"></h2>
+            <p id="temperature"></p>
+            <p id="description"></p>
+        </div>
+
+        <h2 class="forecast-title">📜 5-Day Prophecy</h2>
+        <div id="forecast"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
